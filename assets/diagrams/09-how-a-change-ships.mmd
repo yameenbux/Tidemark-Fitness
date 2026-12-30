@@ -1,0 +1,42 @@
+flowchart LR
+    PR["<b>A pull request</b><br/>one focused change"]
+
+    subgraph CI["Every push: ci.yml"]
+        direction TB
+        TC["<b>Typecheck</b><br/>TypeScript, strict"]
+        LINT["<b>Lint</b><br/>zero warnings"]
+        TEST["<b>378 tests</b><br/>with a coverage floor"]
+        AUD["<b>Dependency audit</b><br/>and config hardening"]
+    end
+
+    NATIVE["<b>ios-build.yml</b><br/>native changes compile<br/>on a macOS runner"]
+    MAIN["<b>main</b>"]
+
+    subgraph APP["The app"]
+        direction TB
+        EAS["<b>EAS build</b><br/>signed in the cloud"]
+        TF["<b>TestFlight</b><br/>device test plan"]
+        STORE["<b>App Store</b><br/>released by hand"]
+    end
+
+    subgraph SITE["The website"]
+        direction TB
+        BUILD["<b>pages.yml</b><br/>build, then check every<br/>link, alt text, secret"]
+        LIVE["<b>GitHub Pages</b><br/>tidemark.ysbdesigns.uk"]
+        UP["<b>site-check.yml</b><br/>every 6 hours"]
+    end
+
+    PR --> CI --> MAIN
+    PR -.->|"native code"| NATIVE
+    MAIN --> EAS --> TF --> STORE
+    MAIN --> BUILD --> LIVE
+    UP -.-> LIVE
+
+    classDef core fill:#2A1E45,stroke:#FF6B5E,stroke-width:3px,color:#FBF7F3
+    classDef live fill:#E4F7EF,stroke:#12B886,stroke-width:2px,color:#241B33
+    classDef dev fill:#FFF3D8,stroke:#D9701F,stroke-width:2px,stroke-dasharray:6 4,color:#241B33
+    classDef ext fill:#F0E8E0,stroke:#8F8276,stroke-width:1.5px,color:#241B33
+    class PR,MAIN ext
+    class TC,LINT,TEST,AUD,NATIVE,BUILD core
+    class EAS,TF,LIVE,UP live
+    class STORE ext

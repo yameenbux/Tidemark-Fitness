@@ -1,0 +1,25 @@
+flowchart LR
+    SETUP["<b>Setup ends</b><br/>the plan is ready"]
+    TAP["<b>Taps a Plus feature</b><br/>the paywall leads<br/>with that feature"]
+    MOMENT["<b>A moment that matters</b><br/>new dose · appointment soon<br/>3 flat weeks · stopped<br/>first photo · milestone"]
+
+    GUARD{{"<b>Good moment?</b><br/>not after a gain or<br/>a side effect · not in the<br/>first 3 days · once a week"}}
+
+    PAY["<b>The paywall</b><br/>headline for this person<br/>yearly chosen · trial timeline"]
+    CARD["<b>One card on Today</b><br/>closes with one tap"]
+    QUIET["<b>Nothing shown</b><br/>try again another day"]
+
+    SETUP -->|"once"| PAY
+    TAP --> PAY
+    MOMENT --> GUARD
+    GUARD -->|"yes"| CARD --> PAY
+    GUARD -.->|"no"| QUIET
+
+    classDef core fill:#2A1E45,stroke:#FF6B5E,stroke-width:3px,color:#FBF7F3
+    classDef live fill:#E4F7EF,stroke:#12B886,stroke-width:2px,color:#241B33
+    classDef dev fill:#FFF3D8,stroke:#D9701F,stroke-width:2px,stroke-dasharray:6 4,color:#241B33
+    classDef ext fill:#F0E8E0,stroke:#8F8276,stroke-width:1.5px,color:#241B33
+    class SETUP,TAP,MOMENT ext
+    class GUARD,PAY core
+    class CARD live
+    class QUIET ext

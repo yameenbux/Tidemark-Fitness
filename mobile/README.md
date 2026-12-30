@@ -31,7 +31,7 @@ medication insights (trend at each dose, injection-site rotation, side effects a
 for a doctor, a daily protein minimum, all 6 habits, photos and the other measurements, calories, and password-protected backups. It's sold through Apple with
 StoreKit 2 (`expo-iap`): no account, no server and no third-party purchase SDK, so the privacy answer stays "Data Not
 Collected". Logic in `src/core/plus.ts`; store calls in `src/purchases.ts`; `usePlus()` and the paywall in `src/plus.tsx`.
-Anything entered in a Plus feature is kept if Plus lapses, and shows again when it's back. Product IDs (create these
+Anything entered with Plus stays on show and in the CSV export if Plus lapses; only adding more, and the analysis, need Plus again. Product IDs (create these
 in App Store Connect): `com.yameenbux.tidemark.plus.monthly` and `.yearly` (one subscription group; yearly carries the
 introductory offer: the £11.99 launch price, then a 7-day free trial) and `com.yameenbux.tidemark.plus.lifetime` (non-consumable).
 
